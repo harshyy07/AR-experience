@@ -1,58 +1,174 @@
-# AR.js Image Tracking Application
+# 🌀 AR Experience — Image Tracking with AR.js & A-Frame
 
-This project provides a web-based Augmented Reality (AR) experience using [AR.js](https://ar-js-org.github.io/AR.js-Docs/) and A-Frame. It scans a target image and pops up a 3D model. Users can access this AR experience by scanning a QR code with their mobile phone's camera.
+> A browser-based Augmented Reality experience that brings images to life with 3D models — no app install required. Just scan, point, and watch the magic unfold.
 
-## Folder Structure
+🔗 **Live Demo:** [harshyy07.github.io/AR-experience](https://harshyy07.github.io/AR-experience)  
+📦 **Repo:** [github.com/harshyy07/AR-experience](https://github.com/harshyy07/AR-experience)
 
-- `index.html`: The main AR application.
-- `generate_qr.py`: A Python script to generate a QR code that points to your hosted AR application.
-- `assets/nft/`: Folder where you will place your generated NFT (Natural Feature Tracking) markers for the target image.
-- `assets/models/`: Folder where you will place your 3D model (`.gltf` or `.glb` format).
+---
 
-## Step 1: Generate Image Tracking Markers (NFT)
+## ✨ What It Does
 
-AR.js uses Natural Feature Tracking (NFT) to recognize real-world images. You need to convert your "target image" into NFT markers.
+Users scan a **QR code** with their phone camera, which opens a beautifully designed landing page. From there, they tap a button to launch the AR scanner. When they point their camera at a **target image**, a **3D model** appears floating on top of it — all in real time, right in the browser.
 
-1. Go to the [AR.js NFT Creator Web Tool](https://carnaux.github.io/NFT-Marker-Creator/).
-2. Upload your target image (the image you want people to scan).
-3. The tool will process the image and download three files automatically (e.g., `target_image.fset`, `target_image.fset3`, `target_image.iset`).
-4. Create an `assets/nft/` folder in your project directory and place those three files inside it.
-5. In `index.html`, ensure the `<a-nft url="...">` path matches the path and name of your files (without the extension). By default, the code looks for `assets/nft/target_image`.
+---
 
-## Step 2: Add your 3D Model
+## 🗂️ Project Structure
 
-1. Get a 3D model in `.gltf` or `.glb` format.
-2. Create an `assets/models/` folder in your project and place your model inside (e.g., `model.gltf`).
-3. In `index.html`, ensure the `<a-entity gltf-model="...">` path matches your model's location. By default, it looks for `assets/models/model.gltf`.
+```
+ar-experience/
+├── index.html          # Glassmorphic landing page with launch button
+├── ar_view.html        # Full-screen AR scanner powered by AR.js + A-Frame
+├── generate_qr.py      # Python script to generate a QR code for the hosted URL
+└── assets/
+    ├── nft/            # NFT marker files (target_image.fset, .fset3, .iset)
+    ├── models/         # 3D model file (model.glb / model.gltf)
+    └── target.jpg      # The target image users must scan
+```
 
-## Step 3: Host the Application
+---
 
-AR.js requires a secure context (`https://`) or `localhost` to access the device's camera. You must host this project on a web server. You can use free services like:
-- GitHub Pages
-- Vercel
-- Netlify
+## 🛠️ Tech Stack
 
-Once hosted, you will have a URL (e.g., `https://your-username.github.io/ar-menu/`).
+| Layer | Technology |
+|---|---|
+| AR Engine | [AR.js](https://ar-js-org.github.io/AR.js-Docs/) (NFT / Image Tracking) |
+| 3D Scene | [A-Frame 1.3.0](https://aframe.io/) |
+| Styling | Vanilla CSS — Glassmorphism, animated blobs, dark mode |
+| Typography | [Outfit](https://fonts.google.com/specimen/Outfit) via Google Fonts |
+| QR Generation | Python `qrcode` library |
+| Hosting | GitHub Pages (HTTPS required for camera access) |
 
-## Step 4: Generate the QR Code
+---
 
-We've provided a Python script to generate a QR code that people will scan to open your hosted AR app.
+## 🚀 Getting Started
 
-1. Make sure you have the `qrcode` library installed:
-   ```bash
-   pip install qrcode[pil]
-   ```
-2. Run the script with your hosted URL:
-   ```bash
-   python generate_qr.py --url "https://your-username.github.io/ar-menu/"
-   ```
-3. This will create a `scan_me_qr.png` file. Print this QR code or show it on a screen.
+### Step 1 — Generate NFT Image Markers
 
-## How it Works for the User
+AR.js uses **Natural Feature Tracking (NFT)** to recognize real-world images. You need to convert your target image into NFT descriptor files.
 
-1. The user points their phone's native camera app at the printed **QR Code**.
-2. Their browser opens your beautifully designed landing page (`index.html`).
-3. The user taps the **Launch Scanner** button, which brings them to the actual AR View (`ar_view.html`).
-4. The browser asks for camera permissions. Once accepted, the camera feed is displayed.
-5. The user then points their camera at the **Target Image**.
-6. The AR.js system recognizes the target image and displays your 3D model seamlessly on top of it.
+1. Go to the [AR.js NFT Marker Creator](https://carnaux.github.io/NFT-Marker-Creator/)
+2. Upload your target image
+3. Download the three generated files: `.fset`, `.fset3`, `.iset`
+4. Place them in `assets/nft/` — keeping the same base name (e.g., `target_image`)
+5. In `ar_view.html`, make sure the `<a-nft url="...">` attribute points to `assets/nft/target_image` (no extension)
+
+> **Tip:** Use a high-contrast image with clear features for best tracking accuracy.
+
+---
+
+### Step 2 — Add Your 3D Model
+
+1. Get a `.glb` or `.gltf` 3D model (try [Sketchfab](https://sketchfab.com) or [Poly Pizza](https://poly.pizza))
+2. Place it in `assets/models/` as `model.glb`
+3. In `ar_view.html`, verify the `gltf-model` attribute path matches
+
+You can tweak the scale, position, and rotation in `ar_view.html`:
+```html
+<a-entity
+  gltf-model="url(assets/models/model.glb)"
+  scale="50 50 50"
+  position="0 0 0"
+  rotation="-90 0 0"
+>
+```
+
+---
+
+### Step 3 — Host the Application
+
+AR.js requires a **secure context (HTTPS)** to access the device camera. Host for free using any of:
+
+| Platform | Notes |
+|---|---|
+| **GitHub Pages** | Free, HTTPS by default — recommended |
+| **Vercel** | Instant deploy from repo |
+| **Netlify** | Drag-and-drop deploy |
+
+Once hosted, your URL will look like:
+```
+https://your-username.github.io/ar-experience/
+```
+
+---
+
+### Step 4 — Generate the QR Code
+
+Use the included Python script to create a scannable QR code:
+
+```bash
+# Install dependency
+pip install qrcode[pil]
+
+# Generate the QR code
+python generate_qr.py --url "https://your-username.github.io/ar-experience/"
+```
+
+This creates a `scan_me_qr.png` file. Print it out or display it on a screen for users to scan.
+
+**Optional:** Customize the output filename:
+```bash
+python generate_qr.py --url "https://..." --output "my_qr.png"
+```
+
+---
+
+## 📱 User Flow
+
+```
+Phone Camera
+    ↓ scans QR code
+Landing Page (index.html)
+    ↓ taps "Launch Scanner"
+AR View (ar_view.html)
+    ↓ camera opens + AR.js initializes
+Target Image recognized
+    ↓
+3D Model appears on top of image 🎉
+```
+
+---
+
+## 🎨 UI Design Highlights
+
+The landing page (`index.html`) was built with a premium feel in mind:
+
+- **Dark mode** base (`#0f172a` deep navy background)
+- **Animated gradient blobs** — two soft glowing orbs (indigo + pink) that drift in the background
+- **Glassmorphism card** — frosted glass effect with `backdrop-filter: blur`
+- **Gradient CTA button** — indigo-to-pink gradient with hover lift animation
+- **"View Target Image" modal** — lets users preview the scan target on the same device
+
+The AR view (`ar_view.html`) includes:
+- A loading overlay ("Initializing AR Scanner...") that disappears once NFT markers are ready
+- A floating **"← Go Back"** button with glassmorphism styling
+- A bottom instruction pill: *"Point your camera at the target image"*
+
+---
+
+## 🐛 Troubleshooting
+
+| Issue | Fix |
+|---|---|
+| Camera not opening | Ensure the app is served over HTTPS or `localhost` |
+| 3D model not appearing | Double-check NFT file paths and model file path in `ar_view.html` |
+| Tracking is jittery | Use a higher-quality target image with distinct, high-contrast features |
+| QR code not scanning | Try increasing contrast or print size of the QR code |
+| Long AR initialization | Normal — NFT descriptor loading takes a few seconds on first load |
+
+---
+
+## 📅 Journey
+
+| Date | Milestone |
+|---|---|
+| Jun 25, 2026 | 🚀 Initial commit — full AR experience shipped (glassmorphic landing page, AR scanner view, Python QR generator) |
+
+---
+
+## 🙌 Credits
+
+- [AR.js](https://github.com/AR-js-org/AR.js) — open-source AR for the web
+- [A-Frame](https://aframe.io/) — WebVR/WebXR framework by Mozilla
+- [NFT Marker Creator](https://carnaux.github.io/NFT-Marker-Creator/) — by [@carnaux](https://github.com/carnaux)
+- Built by [harshyy07](https://github.com/harshyy07) 💜
